@@ -63,28 +63,34 @@
     <section class="upload-section">
         <div class="container">
             <div class="upload-card">
-                <div class="upload-area" id="uploadArea">
-                    <input type="file" id="fileInput" accept="image/*" hidden>
-                    <div class="upload-content" id="uploadContent">
-                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
-                        <h3>Drag & Drop your crop image here</h3>
-                        <p>or click to browse</p>
-                        <button class="btn-primary" id="browseBtn">
-                            <i class="fas fa-folder-open"></i> Browse Files
-                        </button>
-                        <p class="upload-hint">Supports: JPG, PNG, JPEG (Max 16MB)</p>
+                <div class="upload-note">
+                    <i class="fas fa-info-circle"></i>
+                        <strong>Only crop leaf images are supported!</strong><br>
+                        For best results, upload a clear photo of a single crop leaf, 
+                        images of vehicles, people, objects, scenery, etc. cannot be analyzed 
+                        and may produce incorrect predictions.</div>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <div class="upload-content" id="uploadContent">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h3>Drag & Drop your crop image here</h3>
+                            <p>or click to browse</p>
+                            <button class="btn-primary" id="browseBtn">
+                                <i class="fas fa-folder-open"></i> Browse Files
+                            </button>
+                            <p class="upload-hint">Supports: JPG, PNG, JPEG (Max 16MB)</p>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="btn-remove" id="removeBtn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="image-preview" id="imagePreview" style="display: none;">
-                        <img id="previewImg" src="" alt="Preview">
-                        <button class="btn-remove" id="removeBtn">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
-                </div>
                 
                 <!-- Analyze Button -->
                 <button class="btn-analyze" id="analyzeBtn" style="display: none;">
-                    <i class="fas fa-microscope"></i> Analyze Crop Disease
+                    <i class="fas fa-microscope"></i>Analyze Crop Disease
                 </button>
 
                 <!-- Loading State -->
@@ -165,7 +171,9 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Smart Crop Disease Detection | Developed by PAIshanMadusha</p>
+            <p>&copy; 2026 Smart Crop Disease Detection | Developed by <a href="https://github.com/PAIshanMadusha" target="_blank">
+            PAIshanMadusha
+          </a></p>
             <p>Powered by TensorFlow & Deep Learning</p>
         </div>
     </footer>

@@ -1,3 +1,4 @@
+# Import necessary libraries
 from flask import Flask, render_template, request, jsonify
 import tensorflow as tf
 import numpy as np
@@ -7,13 +8,15 @@ import os
 
 # Initialize Flask app
 app = Flask(__name__)
+
+# Configure upload folder and allowed extensions
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 app.config['UPLOAD_FOLDER'] = 'uploads'
 
 # Create uploads folder if it doesn't exist(for future use if needed to save files)
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-# Load the trained model
+# Load the pre-trained model
 MODEL_PATH = 'model/trained_final_best_model.keras'
 model = tf.keras.models.load_model(MODEL_PATH)
 
@@ -59,6 +62,7 @@ CLASS_NAMES = [
     'Tomato___healthy'
 ]
 
+# Image preprocessing function
 def preprocess_image(image):
     # Resize to 128x128
     img = image.resize((128, 128))
@@ -73,6 +77,7 @@ def preprocess_image(image):
     img_array = np.expand_dims(img_array, axis=0)
     return img_array
 
+# Format class name for better readability
 def format_class_name(class_name):
     # Replace underscores and format
     parts = class_name.split('___')
@@ -82,10 +87,12 @@ def format_class_name(class_name):
         return f"{plant} - {disease}"
     return class_name.replace('_', ' ')
 
+# Define home route
 @app.route('/')
 def index():
     return render_template('index.html')
 
+# Define prediction route
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
@@ -93,8 +100,10 @@ def predict():
         if 'file' not in request.files:
             return jsonify({'error': 'No file uploaded'}), 400
         
+        # Get the uploaded file
         file = request.files['file']
         
+        # Check if file is selected
         if file.filename == '':
             return jsonify({'error': 'No file selected'}), 400
         
@@ -111,6 +120,7 @@ def predict():
         # Get top 5 predictions
         top_5_idx = np.argsort(predictions[0])[::-1][:5]
         
+        # Prepare results for top 5 predictions
         results = []
         for idx in top_5_idx:
             results.append({
@@ -122,6 +132,7 @@ def predict():
         # Check confidence threshold
         CONFIDENCE_THRESHOLD = 50.0
         
+        # If confidence is below threshold, return error message
         if results[0]['confidence'] < CONFIDENCE_THRESHOLD:
             response = {
                 'success': False,
@@ -131,7 +142,7 @@ def predict():
                 'suggestion': 'Make sure the image contains a visible plant leaf'
             }
         else:
-            # Prepare response
+            # Return successful prediction
             response = {
                 'success': True,
                 'prediction': results[0]['class_formatted'],
@@ -139,10 +150,12 @@ def predict():
                 'top_predictions': results
             }
         
+        # Return JSON response
         return jsonify(response)
     
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+# Run the app
 if __name__ == '__main__':
     app.run(debug=True)
