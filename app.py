@@ -119,13 +119,25 @@ def predict():
                 'confidence': float(predictions[0][idx] * 100)
             })
         
-        # Prepare response
-        response = {
-            'success': True,
-            'prediction': results[0]['class_formatted'],
-            'confidence': results[0]['confidence'],
-            'top_predictions': results
-        }
+        # Check confidence threshold
+        CONFIDENCE_THRESHOLD = 50.0
+        
+        if results[0]['confidence'] < CONFIDENCE_THRESHOLD:
+            response = {
+                'success': False,
+                'error': 'low_confidence',
+                'message': 'Unable to identify plant disease. Please upload a clear image of a plant leaf.',
+                'confidence': results[0]['confidence'],
+                'suggestion': 'Make sure the image contains a visible plant leaf'
+            }
+        else:
+            # Prepare response
+            response = {
+                'success': True,
+                'prediction': results[0]['class_formatted'],
+                'confidence': results[0]['confidence'],
+                'top_predictions': results
+            }
         
         return jsonify(response)
     
