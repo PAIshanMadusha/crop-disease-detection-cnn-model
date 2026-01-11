@@ -253,7 +253,7 @@ If the model’s top prediction confidence is **below 50%**, the API returns:
   "error": "low_confidence",
   "message": "Unable to identify crop disease. Please upload a clear image of a crop leaf.",
   "confidence": 45.23,
-  "suggestion": "Make sure the image contains a visible plant leaf"
+  "suggestion": "Make sure the image contains a visible crop leaf"
 }
 ```
 
