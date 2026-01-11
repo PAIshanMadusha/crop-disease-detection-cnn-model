@@ -137,9 +137,9 @@ def predict():
             response = {
                 'success': False,
                 'error': 'low_confidence',
-                'message': 'Unable to identify plant disease. Please upload a clear image of a plant leaf.',
+                'message': 'Unable to identify crop disease. Please upload a clear image of a crop leaf.',
                 'confidence': results[0]['confidence'],
-                'suggestion': 'Make sure the image contains a visible plant leaf'
+                'suggestion': 'Make sure the image contains a visible crop leaf'
             }
         else:
             # Return successful prediction
